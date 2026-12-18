@@ -29,8 +29,9 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 
 Newest first. Dates are YYYY-MM-DD.
 
-= 2.3.1 (2026-12-17) =
+= 2.3.1 (2026-12-18) =
 Fixed
+* The page no longer jumps while a slider loads (what 2.3.0 set out to do): the slider no longer starts at zero height, so its first slide holds the space from the start. Sliders with the watchCSS option keep their old behavior.
 * The slider's stylesheet and scripts now carry the plugin version in their address, so browsers and caches load the new files after an update instead of keeping old copies.
 
 = 2.3.0 (2026-12-17) =

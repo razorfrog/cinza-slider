@@ -223,9 +223,14 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
     $ds_minHeight = intval($cslider_minHeight);
     $ds_maxHeight = intval($cslider_maxHeight);
 
+    // Until the slider starts, a watchCSS slider is held at a fixed height.
+    // Other sliders show their first slide instead (see cinza-slider-pending
+    // below), so the space is already right and the page doesn't jump.
+    $ds_tempHeight = boolval( $cslider_watchCSS ) ? "height: ". ( ($ds_minHeight + $ds_maxHeight) / 2) ."px; /* Temporary while it loads, removed with jQuery */" : "";
+
     $style = "<style>";
     $style .=  ".cinza-slider-".$slider_id." {
-                    height: ". ( ($ds_minHeight + $ds_maxHeight) / 2) ."px; /* Temporary while it loads, removed with jQuery */
+                    ". $ds_tempHeight ."
                     opacity: 0;
                     overflow: hidden; /* Temporary while it loads, removed with jQuery */
                 }
