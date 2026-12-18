@@ -206,9 +206,12 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
 	                . " alt='" . esc_attr( $img_alt ) . "' />";
             } else {
 	            // The first slide is usually the page's largest image (LCP): load it
-	            // first and right away. Later slides wait until the page has loaded
-	            // (frontend-script.js then asks for them, before they slide in).
-	            $load_attrs = $is_first_slide ? " fetchpriority='high' loading='eager'" : " loading='lazy'";
+	            // first and right away. Later slides load at low priority, after it.
+	            // Not loading="lazy": Flickity's imagesLoaded check then fetches the
+	            // plain src of a not-yet-loaded image, so on sites that serve WebP
+	            // through <picture> (ShortPixel and the like) browsers downloaded each
+	            // later slide twice, once as JPG and once as WebP (2.4.1).
+	            $load_attrs = $is_first_slide ? " fetchpriority='high' loading='eager'" : " fetchpriority='low'";
 	            $lazy_class = boolval($cslider_lazyLoad) ? 'cs-lazyLoad-on' : 'cs-lazyLoad-off';
 	            $layer_img = "<img class='slider-cell-image " . $lazy_class . "' src='" . esc_attr( $img_url ) . "'"
 	                . ( $img_srcset ? " srcset='" . esc_attr( $img_srcset ) . "' sizes='" . esc_attr( $img_sizes ) . "'" : '' )

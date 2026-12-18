@@ -17,24 +17,6 @@
     });
 })();
 
-// Slides after the first are printed with loading="lazy" (2.4.0) so they don't compete with
-// the first slide's image while the page loads. Browsers only fetch a lazy image once it
-// comes into view, which for a slide is the moment it slides in, so once the page has
-// loaded, ask for them all: they're ready before their turn comes.
-(function() {
-    function loadLaterSlides() {
-        var imgs = document.querySelectorAll('.cinza-slider img.slider-cell-image[loading="lazy"]');
-        for ( var i = 0; i < imgs.length; i++ ) {
-            imgs[i].setAttribute('loading', 'eager');
-        }
-    }
-    if ( document.readyState === 'complete' ) {
-        loadLaterSlides();
-    } else {
-        window.addEventListener('load', loadLaterSlides);
-    }
-})();
-
 jQuery(document).ready(function($) {
 
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

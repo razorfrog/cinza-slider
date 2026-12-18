@@ -35,6 +35,7 @@ Added
 
 Fixed
 * With the lazyLoad option on, slides shown beside the selected one (sliders with several cells in view) load right away too, instead of showing as empty images until the slider moves.
+* Later slides load at low priority (fetchpriority="low") instead of lazily. With lazy loading, sites that serve WebP images through <picture> (ShortPixel and similar plugins) made browsers download each later slide twice, once as JPG and once as WebP.
 * No more layout shift on full-width sliders while the page loads: the slider's own CSS now comes before the slider, and only its height and opacity animate. Before, a full-width slider could be drawn at the column's width for a moment and then slide out across the screen.
 
 = 2.4.0 (2026-12-18) =
