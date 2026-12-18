@@ -30,6 +30,9 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 Newest first. Dates are YYYY-MM-DD.
 
 = 2.4.1 (2026-12-18) =
+Added
+* A cslider_slide_content filter to change a slide's text before it prints (for example, to run a site's own shortcodes in it).
+
 Fixed
 * No more layout shift on full-width sliders while the page loads: the slider's own CSS now comes before the slider, and only its height and opacity animate. Before, a full-width slider could be drawn at the column's width for a moment and then slide out across the screen.
 

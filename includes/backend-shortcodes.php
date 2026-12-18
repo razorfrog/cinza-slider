@@ -240,7 +240,10 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
 
         $layer_content = '';
         if(!empty($field['cslider_content'])) {
-            $layer_content = '<div class="slider-cell-content"><div class="slider-cell-content-inner">'. $field['cslider_content'] .'</div>'. $layer_link .'</div>';
+            // cslider_slide_content lets a site change a slide's text before it prints (since 2.4.1),
+            // for example to run its own shortcodes in it.
+            $slide_content = apply_filters( 'cslider_slide_content', $field['cslider_content'], $slider_id, $field );
+            $layer_content = '<div class="slider-cell-content"><div class="slider-cell-content-inner">'. $slide_content .'</div>'. $layer_link .'</div>';
         } else {
             $layer_content = '<div class="slider-cell-content">'. $layer_link .'</div>';
         }
