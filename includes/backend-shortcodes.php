@@ -333,6 +333,13 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
     }
     $region_attributes = ' role="region" aria-roledescription="'. esc_attr__('carousel', 'cinza-slider') .'" aria-label="'. esc_attr( $slider_title ) .'"';
 
+    // Until Flickity starts, show only the first slide so the page doesn't
+    // jump when the slides collapse into one (layout shift, Core Web Vitals).
+    // Not with watchCSS, where CSS may leave the slider off on purpose.
+    if ( ! boolval( $cslider_watchCSS ) ) {
+        $slider_classes .= ' cinza-slider-pending';
+    }
+
     $o = '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes.' animate__animated animate__fadeIn"'. $region_attributes .' data-flickity='. $options . $play_pause_attributes .'>'. $static . $slides .'</div>'. $style;
     return $o;
 }

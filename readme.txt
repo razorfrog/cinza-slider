@@ -4,7 +4,7 @@ Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,10 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 == Changelog ==
 
 Newest first. Dates are YYYY-MM-DD.
+
+= 2.3.0 (2026-12-17) =
+Fixed
+* Pages no longer jump while a slider loads. Until the slider starts, only its first slide shows, instead of every slide stacked one under another (Google measured this as a large layout shift on phones). Sliders with the watchCSS option keep their old behavior.
 
 = 2.2.0 (2026-11-18) =
 Added

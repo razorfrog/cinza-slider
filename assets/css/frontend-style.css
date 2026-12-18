@@ -7,6 +7,11 @@
 
 }
 
+/* Before Flickity starts, show only the first slide (no layout shift). */
+.cinza-slider-pending:not(.flickity-enabled) > .slider-cell ~ .slider-cell {
+	display: none;
+}
+
 .cinza-slider .static-cell,
 .cinza-slider .slider-cell-content,
 .cinza-slider .slider-cell-link {
