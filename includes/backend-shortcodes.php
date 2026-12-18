@@ -152,6 +152,14 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
 
     // Query: _cslider_fields
     $cslider_fields = get_post_meta($slider_id, '_cslider_fields', true);
+
+    // The tallest the slide images can be drawn, from the height settings (0 = no limit
+    // set). With object-fit: cover, a short wide screen can still need a wide image.
+    if (!boolval($cslider_setGallerySize) && !boolval($cslider_adaptiveHeight)) {
+        $cslider_fixed_height = intval($cslider_minHeight);
+    } else {
+        $cslider_fixed_height = intval($cslider_maxHeight);
+    }
     $slides = '';
     $slide_total = is_array($cslider_fields) ? count($cslider_fields) : 0;
     $slide_number = 0;
@@ -170,11 +178,39 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
 			$img_id = intval($field['cslider_img_id']);
 			$img_url = wp_get_attachment_image_url($img_id, 'full');
 			$img_alt = get_post_meta($img_id, '_wp_attachment_image_alt', true);
-	        
-            if(boolval($cslider_lazyLoad)) {
-	            $layer_img = "<img class='slider-cell-image cs-lazyLoad-on' data-flickity-lazyload='" . esc_attr( $img_url ) . "' alt='" . esc_attr( $img_alt ) . "' />";
+
+			// Responsive images (2.4.0): give the browser the smaller sizes WordPress
+			// made for this image, so phones don't download the full-size file.
+			// Only when the plugin can tell how wide the image is drawn: an image with
+			// object-fit: cover in a box whose height comes from the site's own CSS (a
+			// full-screen hero, say) is cropped from the sides on a phone and drawn much
+			// wider than the screen, and a smaller copy would look blurry there.
+			$img_srcset = false;
+			if ($img_url && cslider_srcset_safe($cslider_imgFit, $cslider_fixed_height, $slider_id, $img_id)) {
+				$img_srcset = wp_get_attachment_image_srcset($img_id, 'full');
+			}
+			$img_sizes  = $img_srcset ? cslider_image_sizes($img_id, $cslider_imgFit, boolval($cslider_fullWidth), $cslider_fixed_height) : '';
+			$img_meta   = wp_get_attachment_metadata($img_id);
+			$img_dims   = '';
+			if (is_array($img_meta) && !empty($img_meta['width']) && !empty($img_meta['height'])) {
+				$img_dims = " width='" . intval($img_meta['width']) . "' height='" . intval($img_meta['height']) . "'";
+			}
+			$is_first_slide = (1 === $slide_number);
+
+            if(boolval($cslider_lazyLoad) && !$is_first_slide) {
+	            // Flickity loads these when their slide comes up (data-flickity-lazyload-src/-srcset).
+	            $layer_img = "<img class='slider-cell-image cs-lazyLoad-on'" . $img_dims
+	                . ( $img_srcset ? " data-flickity-lazyload-src='" . esc_attr( $img_url ) . "' data-flickity-lazyload-srcset='" . esc_attr( $img_srcset ) . "' sizes='" . esc_attr( $img_sizes ) . "'" : " data-flickity-lazyload='" . esc_attr( $img_url ) . "'" )
+	                . " alt='" . esc_attr( $img_alt ) . "' />";
             } else {
-	            $layer_img = "<img class='slider-cell-image cs-lazyLoad-off' src='" . esc_attr( $img_url ) . "' alt='" . esc_attr( $img_alt ) . "' />";
+	            // The first slide is usually the page's largest image (LCP): load it
+	            // first and right away. Later slides wait until the page has loaded
+	            // (frontend-script.js then asks for them, before they slide in).
+	            $load_attrs = $is_first_slide ? " fetchpriority='high' loading='eager'" : " loading='lazy'";
+	            $lazy_class = boolval($cslider_lazyLoad) ? 'cs-lazyLoad-on' : 'cs-lazyLoad-off';
+	            $layer_img = "<img class='slider-cell-image " . $lazy_class . "' src='" . esc_attr( $img_url ) . "'"
+	                . ( $img_srcset ? " srcset='" . esc_attr( $img_srcset ) . "' sizes='" . esc_attr( $img_sizes ) . "'" : '' )
+	                . $img_dims . $load_attrs . " alt='" . esc_attr( $img_alt ) . "' />";
             }
         }
 
@@ -354,4 +390,62 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
 
     $o = '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes. $ds_fadeIn .'"'. $region_attributes .' data-flickity='. $options . $play_pause_attributes .'>'. $static . $slides .'</div>'. $style;
     return $o;
+}
+
+/**
+ * The sizes attribute for a slide image (2.4.0).
+ *
+ * A slider is at most as wide as the screen (100vw for a full-width slider, otherwise
+ * also no wider than the image itself). With object-fit: cover and a set height, a
+ * narrow screen crops a wide image from the sides, so the image is drawn wider than the
+ * screen: at least its height times its aspect ratio. max() picks the larger of the two;
+ * a browser that can't read it ignores sizes and assumes 100vw, which is what it did
+ * before srcset was added.
+ */
+function cslider_image_sizes( $img_id, $img_fit, $full_width, $fixed_height ) {
+    $meta  = wp_get_attachment_metadata( $img_id );
+    $width = ( is_array( $meta ) && ! empty( $meta['width'] ) ) ? intval( $meta['width'] ) : 0;
+    $base  = $full_width ? '100vw' : ( $width ? 'min(100vw, ' . $width . 'px)' : '100vw' );
+
+    if ( 'cover' === $img_fit && $fixed_height > 0 && $width && ! empty( $meta['height'] ) ) {
+        $cover_width = (int) ceil( $fixed_height * $width / intval( $meta['height'] ) );
+        $sizes = 'max(' . $base . ', ' . $cover_width . 'px)';
+    } else {
+        $sizes = $base;
+    }
+
+    /**
+     * Filters the sizes attribute of a Cinza Slider slide image.
+     *
+     * @param string $sizes  The sizes attribute.
+     * @param int    $img_id The image's attachment ID.
+     */
+    return apply_filters( 'cslider_image_sizes', $sizes, $img_id );
+}
+
+/**
+ * Whether a slide image can safely get srcset and sizes (2.4.0).
+ *
+ * With object-fit contain, fill or scale-down the image is drawn no wider than its box,
+ * which is at most as wide as the screen, so the browser can pick a smaller copy. With
+ * cover (the default) the image is drawn at least as wide as its box's height times the
+ * image's aspect ratio; the plugin only knows that height when the slider's own height
+ * settings set it. Heights set in the theme or in Additional CSS are invisible here, so
+ * those sliders keep the full-size image unless a site opts in with the filter.
+ */
+function cslider_srcset_safe( $img_fit, $fixed_height, $slider_id, $img_id ) {
+    $safe = in_array( $img_fit, array( 'contain', 'fill', 'scale-down' ), true )
+        || ( 'cover' === $img_fit && $fixed_height > 0 );
+
+    /**
+     * Filters whether a Cinza Slider slide image gets srcset and sizes.
+     *
+     * Return true for a slider whose drawn image width the cslider_image_sizes filter
+     * describes correctly.
+     *
+     * @param bool $safe      Whether srcset is used.
+     * @param int  $slider_id The slider's post ID.
+     * @param int  $img_id    The image's attachment ID.
+     */
+    return (bool) apply_filters( 'cslider_use_srcset', $safe, $slider_id, $img_id );
 }

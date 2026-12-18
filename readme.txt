@@ -4,7 +4,7 @@ Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.3.2
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,13 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 == Changelog ==
 
 Newest first. Dates are YYYY-MM-DD.
+
+= 2.4.0 (2026-12-18) =
+Improved
+* Slide images from the Media Library come with srcset and sizes where the plugin can tell how wide they are drawn (object-fit contain, fill or scale-down, or cover with the slider's own height settings), so small screens download a smaller copy. Sliders whose height is set in the theme or in custom CSS keep the full-size image: with cover, a phone crops such an image from the sides and draws it much wider than the screen, and a smaller copy would look blurry. The new cslider_use_srcset and cslider_image_sizes filters let a site turn srcset on and describe the drawn width.
+* The first slide's image loads first and right away (fetchpriority="high"), since it is usually the largest thing on the page (Largest Contentful Paint). Later slides wait until the page has loaded, then load before their turn comes.
+* With the lazyLoad option on, the first slide now loads with the page instead of waiting for the slider to start.
+* Slide images carry their width and height, so browsers can hold their space before they load.
 
 = 2.3.2 (2026-12-18) =
 Fixed
@@ -254,6 +261,9 @@ Fixed
 First release.
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+Faster pages: slide images are sized for each screen, and the first slide loads first.
 
 = 2.1.0 =
 Accessibility release. Autoplaying sliders now show a Play/Pause button, slides and links are named for screen readers, and focus rings are always visible.
