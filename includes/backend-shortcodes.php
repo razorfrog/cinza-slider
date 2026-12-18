@@ -388,7 +388,8 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
         $slider_classes .= ' cinza-slider-pending';
     }
 
-    $o = '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes. $ds_fadeIn .'"'. $region_attributes .' data-flickity='. $options . $play_pause_attributes .'>'. $static . $slides .'</div>'. $style;
+    // The slider's CSS goes before its markup, so the slider is drawn at its final size and place from the start.
+    $o = $style . '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes. $ds_fadeIn .'"'. $region_attributes .' data-flickity='. $options . $play_pause_attributes .'>'. $static . $slides .'</div>';
     return $o;
 }
 

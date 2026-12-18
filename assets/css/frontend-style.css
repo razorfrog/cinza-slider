@@ -1,10 +1,9 @@
 .cinza-slider,
 .cinza-slider .flickity-viewport {
-	transition: 0.3s ease-in-out;
-	-webkit-transition: 0.3s ease-in-out;
-	-moz-transition: 0.3s ease-in-out;
-	-o-transition: 0.3s ease-in-out;
-
+	/* Only height (adaptiveHeight) and opacity animate. Animating every
+	   property made the slider slide across the screen while its width
+	   rules loaded, which counts as layout shift. */
+	transition: height 0.3s ease-in-out, opacity 0.3s ease-in-out;
 }
 
 /* Before Flickity starts, show only the first slide (no layout shift). */

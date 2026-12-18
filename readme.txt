@@ -4,7 +4,7 @@ Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,10 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 == Changelog ==
 
 Newest first. Dates are YYYY-MM-DD.
+
+= 2.4.1 (2026-12-18) =
+Fixed
+* No more layout shift on full-width sliders while the page loads: the slider's own CSS now comes before the slider, and only its height and opacity animate. Before, a full-width slider could be drawn at the column's width for a moment and then slide out across the screen.
 
 = 2.4.0 (2026-12-18) =
 Improved
@@ -262,8 +266,8 @@ First release.
 
 == Upgrade Notice ==
 
-= 2.4.0 =
-Faster pages: slide images are sized for each screen, and the first slide loads first.
+= 2.4.1 =
+Faster pages: slide images are sized for each screen, the first slide loads first, and full-width sliders no longer shift while the page loads.
 
 = 2.1.0 =
 Accessibility release. Autoplaying sliders now show a Play/Pause button, slides and links are named for screen readers, and focus rings are always visible.
