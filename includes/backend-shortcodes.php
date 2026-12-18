@@ -228,10 +228,17 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
     // below), so the space is already right and the page doesn't jump.
     $ds_tempHeight = boolval( $cslider_watchCSS ) ? "height: ". ( ($ds_minHeight + $ds_maxHeight) / 2) ."px; /* Temporary while it loads, removed with jQuery */" : "";
 
+    // A watchCSS slider stays hidden until it starts, then fades in. Other
+    // sliders show their first slide right away: hiding it and fading it in
+    // made browsers count the main image as painted only after the fade,
+    // which slowed Largest Contentful Paint by several seconds on phones.
+    $ds_tempHide = boolval( $cslider_watchCSS ) ? "opacity: 0;" : "";
+    $ds_fadeIn   = boolval( $cslider_watchCSS ) ? " animate__animated animate__fadeIn" : "";
+
     $style = "<style>";
     $style .=  ".cinza-slider-".$slider_id." {
                     ". $ds_tempHeight ."
-                    opacity: 0;
+                    ". $ds_tempHide ."
                     overflow: hidden; /* Temporary while it loads, removed with jQuery */
                 }
                 
@@ -345,6 +352,6 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
         $slider_classes .= ' cinza-slider-pending';
     }
 
-    $o = '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes.' animate__animated animate__fadeIn"'. $region_attributes .' data-flickity='. $options . $play_pause_attributes .'>'. $static . $slides .'</div>'. $style;
+    $o = '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes. $ds_fadeIn .'"'. $region_attributes .' data-flickity='. $options . $play_pause_attributes .'>'. $static . $slides .'</div>'. $style;
     return $o;
 }

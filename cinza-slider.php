@@ -4,7 +4,7 @@
  * Plugin Name:       Cinza Slider
  * Plugin URI:        https://razorfrog.com/cinza-slider/
  * Description:       A minimal slider plugin.
- * Version:           2.3.1
+ * Version:           2.3.2
  * Requires at least: 5.2
  * Requires PHP:      7.2
  * Author:            Razorfrog Web Design
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CSLIDER_VERSION', '2.3.1' );
+define( 'CSLIDER_VERSION', '2.3.2' );
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Register scrips for frontend

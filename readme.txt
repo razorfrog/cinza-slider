@@ -2,9 +2,9 @@
 Contributors: razorfrog
 Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,11 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 == Changelog ==
 
 Newest first. Dates are YYYY-MM-DD.
+
+= 2.3.2 (2026-12-18) =
+Fixed
+* Sliders show their first slide right away instead of fading in after the page loads, so the slide's image counts as loaded much sooner (Largest Contentful Paint, a Core Web Vitals measure). Sliders with the watchCSS option still fade in.
+* Tested with WordPress 7.2.
 
 = 2.3.1 (2026-12-18) =
 Fixed
