@@ -117,7 +117,9 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
         
         // Images
         $options .= '"imagesLoaded": "true",';
-		$options .= '"lazyLoad": ' . (boolval($cslider_lazyLoad) ? "true" : "false") . ',';
+		// A number makes Flickity also load that many slides on each side of the selected one, so
+		// cells that show beside it (several cells per view, groupCells) aren't empty boxes.
+		$options .= '"lazyLoad": ' . (boolval($cslider_lazyLoad) ? "2" : "false") . ',';
 
         // Setup
         $options .= '"cellSelector": ".slider-cell",';
