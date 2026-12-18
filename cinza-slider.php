@@ -4,7 +4,7 @@
  * Plugin Name:       Cinza Slider
  * Plugin URI:        https://razorfrog.com/cinza-slider/
  * Description:       A minimal slider plugin.
- * Version:           2.3.0
+ * Version:           2.3.1
  * Requires at least: 5.2
  * Requires PHP:      7.2
  * Author:            Razorfrog Web Design
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CSLIDER_VERSION', '2.3.0' );
+define( 'CSLIDER_VERSION', '2.3.1' );
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Register scrips for frontend
@@ -32,14 +32,14 @@ function cslider_scripts_frontend_init( $hook ) {
     wp_register_style('flickity', plugins_url('/assets/css/flickity.min.css', __FILE__), array(), '2.2.2', false);
     wp_register_style('flickity-fade', plugins_url('/assets/css/flickity-fade.css', __FILE__), array(), '1.0.0', false);
     wp_register_style('animate', plugins_url('/assets/css/animate.min.css', __FILE__), array(), '4.1.1', false);
-    wp_register_style('cslider-frontend', plugins_url('/assets/css/frontend-style.css', __FILE__), array(), '2.1.0.1', false);
+    wp_register_style('cslider-frontend', plugins_url('/assets/css/frontend-style.css', __FILE__), array(), CSLIDER_VERSION, false);
 
     // JS
     wp_register_script('flickity', plugins_url('/assets/js/flickity.pkgd.min.js', __FILE__), array('jquery'), '2.3.0', false);
     wp_register_script('flickity-fade', plugins_url('/assets/js/flickity-fade.js', __FILE__), array('jquery'), '1.0.0', false);
     wp_register_script('flickity-hash', plugins_url('/assets/js/flickity-hash.js', __FILE__), array('jquery'), '1.0.4', false);
-    wp_register_script('cslider-frontend', plugins_url('/assets/js/frontend-script.js', __FILE__), array('jquery', 'flickity'), '2.1.0.1', false);
-    wp_register_script('cslider-play-pause', plugins_url('/assets/js/play-pause.js', __FILE__), array('cslider-frontend', 'flickity'), '2.1.0.1', false);
+    wp_register_script('cslider-frontend', plugins_url('/assets/js/frontend-script.js', __FILE__), array('jquery', 'flickity'), CSLIDER_VERSION, false);
+    wp_register_script('cslider-play-pause', plugins_url('/assets/js/play-pause.js', __FILE__), array('cslider-frontend', 'flickity'), CSLIDER_VERSION, false);
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
