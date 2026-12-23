@@ -92,6 +92,38 @@
     background: #FFF;
 }
 
+/* Each dot holds a button that covers it (since 2.5.0). The dot itself is what shows. */
+.cinza-slider .flickity-page-dots .dot {
+    position: relative;
+}
+
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot,
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot:hover,
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot:focus,
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot:active {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
 a.slider-cell-link {
 	transition: 0.3s all ease-in-out;
 }
@@ -117,8 +149,7 @@ a.slider-cell-link {
    .cinza-keyboard to <html> on keydown and removes it on any mouse or touch press, because
    some browsers (Arc, Safari) match :focus-visible after clicks or on page load. */
 .cinza-keyboard .cinza-slider .flickity-button:focus-visible,
-.cinza-keyboard .cinza-slider .flickity-page-dots:focus-visible,
-.cinza-keyboard .cinza-slider .flickity-page-dots .dot:focus-visible {
+.cinza-keyboard .cinza-slider .flickity-page-dots .dot .cinza-slider-dot:focus-visible {
     outline: 2px solid #fff !important;
     outline-offset: 2px;
     box-shadow: 0 0 0 4px #1a1a1a !important;
@@ -155,7 +186,7 @@ a.slider-cell-link {
     }
 
     .cinza-keyboard .cinza-slider .flickity-button:focus-visible,
-    .cinza-keyboard .cinza-slider .flickity-page-dots:focus-visible,
+    .cinza-keyboard .cinza-slider .flickity-page-dots .dot .cinza-slider-dot:focus-visible,
     .cinza-keyboard .cinza-slider a.slider-cell-link:focus-visible {
         outline-color: Highlight !important;
     }
