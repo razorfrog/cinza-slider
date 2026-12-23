@@ -92,6 +92,46 @@
     background: #FFF;
 }
 
+/* Each dot holds a button that covers it (since 2.5.0). The dot itself is what shows. */
+.cinza-slider .flickity-page-dots .dot {
+    position: relative;
+}
+
+/* !important, because themes style every button on the page, some with long :not() lists that
+   no normal rule beats, and this one has to stay see-through and the size of its dot. */
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot {
+    position: absolute !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 0 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot::before,
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot::after {
+    content: none !important;
+}
+
 a.slider-cell-link {
 	transition: 0.3s all ease-in-out;
 }
@@ -117,8 +157,7 @@ a.slider-cell-link {
    .cinza-keyboard to <html> on keydown and removes it on any mouse or touch press, because
    some browsers (Arc, Safari) match :focus-visible after clicks or on page load. */
 .cinza-keyboard .cinza-slider .flickity-button:focus-visible,
-.cinza-keyboard .cinza-slider .flickity-page-dots:focus-visible,
-.cinza-keyboard .cinza-slider .flickity-page-dots .dot:focus-visible {
+.cinza-keyboard .cinza-slider .flickity-page-dots .dot .cinza-slider-dot:focus-visible {
     outline: 2px solid #fff !important;
     outline-offset: 2px;
     box-shadow: 0 0 0 4px #1a1a1a !important;
@@ -155,7 +194,7 @@ a.slider-cell-link {
     }
 
     .cinza-keyboard .cinza-slider .flickity-button:focus-visible,
-    .cinza-keyboard .cinza-slider .flickity-page-dots:focus-visible,
+    .cinza-keyboard .cinza-slider .flickity-page-dots .dot .cinza-slider-dot:focus-visible,
     .cinza-keyboard .cinza-slider a.slider-cell-link:focus-visible {
         outline-color: Highlight !important;
     }

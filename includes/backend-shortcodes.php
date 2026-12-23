@@ -379,6 +379,13 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
             . ' data-cinza-play-label="' . esc_attr__('Play slideshow', 'cinza-slider') . '"';
     }
 
+    // Names for the dots, which frontend-script.js turns into buttons (WCAG 4.1.2).
+    $dot_attribute = '';
+    if (boolval($cslider_pageDots)) {
+        /* translators: 1: slide number, 2: number of slides. */
+        $dot_attribute = ' data-cinza-dot-label="' . esc_attr__('Go to slide %1$d of %2$d', 'cinza-slider') . '"';
+    }
+
     // Output
     // Name the slider as a carousel region for screen readers (WCAG 4.1.2).
     // Admin titles are often internal ("Home Hero v4"), so every slider is
@@ -397,7 +404,7 @@ function cslider_shortcode( $atts = [], $content = null, $tag = 'cinzaslider' ) 
     }
 
     // The slider's CSS goes before its markup, so the slider is drawn at its final size and place from the start.
-    $o = $style . '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes. $ds_fadeIn .'"'. $region_attributes .' data-flickity='. $options . $play_pause_attributes .'>'. $static . $slides .'</div>';
+    $o = $style . '<div class="cinza-slider cinza-slider-'.$slider_id.' '.$slider_classes. $ds_fadeIn .'"'. $region_attributes .' data-flickity='. $options . $play_pause_attributes . $dot_attribute .'>'. $static . $slides .'</div>';
     return $o;
 }
 

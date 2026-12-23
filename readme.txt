@@ -4,7 +4,7 @@ Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Cinza Slider is a minimal slider plugin built with <a href="https://flickity.met
 
 Visit our website to view the <a href="https://razorfrog.com/cinza-slider/" target="_blank">plugin demo</a>.
 
-Sliders are built to meet WCAG 2.2: each slider and slide is named for screen readers, keyboard focus is always visible, and autoplaying sliders show a Play/Pause button, stop when a keyboard user tabs in, and stay still for visitors whose system is set to reduce motion. The Play/Pause button appears when autoplay is on and there are at least two slides. It can be hidden under Options > Navigation, but that isn't recommended.
+Sliders are built to meet WCAG 2.2: each slider and slide is named for screen readers, keyboard focus is always visible, the dots are real buttons, and autoplaying sliders show a Play/Pause button, stop when a keyboard user tabs in, and stay still for visitors whose system is set to reduce motion. The Play/Pause button appears when autoplay is on and there are at least two slides. It can be hidden under Options > Navigation, but that isn't recommended.
 
 == Installation ==
 Upload the Cinza Slider plugin to your WordPress site, activate it, and start creating sliders.
@@ -28,6 +28,11 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 == Changelog ==
 
 Newest first. Dates are YYYY-MM-DD.
+
+= 2.5.0 (2026-12-22) =
+Fixed
+* The dots now work with a keyboard and a screen reader on every slider. Each dot is a real button with a name ("Go to slide 2 of 4"), the current one is marked, and it shows a focus ring. Before, the dots were plain list items that only a mouse or a finger could use. They look the same and are the same size, and CSS written for .dot still applies.
+* With rfAccessibility on and no arrows, Tab goes to each dot instead of stopping on the list of dots, where no key did anything.
 
 = 2.4.1 (2026-12-18) =
 Added

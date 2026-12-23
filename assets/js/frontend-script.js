@@ -17,6 +17,87 @@
     });
 })();
 
+// Page dots as real buttons (since 2.5.0, WCAG 2.1.1 and 4.1.2). Flickity 2 makes each dot a
+// plain list item, which a keyboard can't reach. Each one gets a button inside it that covers
+// the same area, so CSS written for .dot keeps working.
+(function() {
+    var Flickity = window.Flickity;
+    if ( !Flickity || !Flickity.createMethods ) {
+        return;
+    }
+
+    function dotLabel(slider, number, total) {
+        var label = slider.element.getAttribute('data-cinza-dot-label') || 'Go to slide %1$d of %2$d';
+        return label.replace('%1$d', number).replace('%2$d', total);
+    }
+
+    function refresh(slider) {
+        var dots = slider.pageDots.dots;
+        var skipTab = slider.element.classList.contains('rfAccessibility') && slider.options.prevNextButtons;
+
+        dots.forEach(function(dot, index) {
+            var button = dot.querySelector('.cinza-slider-dot');
+            if ( !button ) {
+                button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'cinza-slider-dot';
+                if ( skipTab ) {
+                    // rfAccessibility: Tab goes to the arrows, and to the dots only without arrows.
+                    button.tabIndex = -1;
+                }
+                dot.appendChild(button);
+            }
+            button.setAttribute('aria-label', dotLabel(slider, index + 1, dots.length));
+            if ( index === slider.selectedIndex ) {
+                button.setAttribute('aria-current', 'true');
+            } else {
+                button.removeAttribute('aria-current');
+            }
+            // Flickity names the list item; the name and state belong on the button.
+            dot.removeAttribute('aria-label');
+            dot.removeAttribute('aria-current');
+        });
+    }
+
+    function initialize(slider) {
+        if ( !slider || !slider.pageDots || !slider.pageDots.holder || slider._cinzaDots ||
+            !slider.element.classList.contains('cinza-slider') ) {
+            return;
+        }
+        slider._cinzaDots = true;
+
+        // Flickity handles clicks on the list item only, so pass on the ones on its button.
+        slider.pageDots.holder.addEventListener('click', function(event) {
+            if ( !event.target.classList.contains('cinza-slider-dot') ) {
+                return;
+            }
+            var index = slider.pageDots.dots.indexOf(event.target.parentNode);
+            if ( index !== -1 ) {
+                slider.uiChange();
+                slider.select(index);
+            }
+        });
+
+        // Flickity adds, removes and marks dots on these events, before these listeners run.
+        ['activate', 'select', 'cellChange', 'resize'].forEach(function(type) {
+            slider.on(type, function() { refresh(slider); });
+        });
+        if ( slider.isActive ) {
+            refresh(slider);
+        }
+    }
+
+    Flickity.prototype._createCinzaDots = function() { initialize(this); };
+    Flickity.createMethods.push('_createCinzaDots');
+
+    // Sliders that started before this script ran (scripts delayed by a cache plugin).
+    jQuery(function($) {
+        $('.cinza-slider').each(function() {
+            initialize(Flickity.data(this));
+        });
+    });
+})();
+
 jQuery(document).ready(function($) {
 
 	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -74,25 +155,11 @@ jQuery(document).ready(function($) {
     // Accessibility improvements
     /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     
-	$('.cinza-slider.rfAccessibility').each(function() {
-		var $this = $(this);
+	// With rfAccessibility on, Tab goes to the arrows. Without arrows it goes to the dots
+	// (see "Page dots as real buttons" above).
+	$('.cinza-slider.rfAccessibility .flickity-prev-next-button').attr('tabindex', 0).addClass('focusable');
 
-	    if ( $(this).attr('data-flickity').includes('"prevNextButtons": true') ) {
-		    // First, we check of the arrows are enabled
-		    // If they are, we will focus on them and ignore the dots
-	        $this.find(".flickity-prev-next-button").attr('tabindex', 0);
-	        $this.find(".flickity-prev-next-button").addClass('focusable');
-	        $this.find(".flickity-page-dots").attr('tabindex', -1);    
-	    }
-	    else if ( $(this).attr('data-flickity').includes('"pageDots": true') ) {
-		    // Second, since the arrows are disabled, we check if the dots are enabled
-		    // If they are, we will focus on them
-	        $this.find(".flickity-page-dots").attr('tabindex', 0);
-	        $this.find(".flickity-page-dots").addClass('focusable');
-	    }
-	});
-	
-    // Either way, we want to ignore the link from cells that are not active
+    // We want to ignore the link from cells that are not active
 	$(".slider-cell:not(.is-selected) .slider-cell-content-inner a").attr('tabindex', -1);
 	$(".slider-cell:not(.is-selected) a.slider-cell-link").attr('tabindex', -1);
 	$(".slider-cell.is-selected .slider-cell-content-inner a").attr('tabindex', 0);
