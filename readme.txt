@@ -276,6 +276,9 @@ First release.
 
 == Upgrade Notice ==
 
+= 2.5.0 =
+Accessibility fix. The slider dots now work with a keyboard and a screen reader. They look the same.
+
 = 2.4.1 =
 Faster pages: slide images are sized for each screen, the first slide loads first, and full-width sliders no longer shift while the page loads.
 
