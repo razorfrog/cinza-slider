@@ -4,7 +4,7 @@ Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,10 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 == Changelog ==
 
 Newest first. Dates are YYYY-MM-DD.
+
+= 2.5.1 (2026-12-22) =
+Fixed
+* On themes that style every button with !important, the dots could take on the theme's button color (since 2.5.0). They now keep their own look on any theme.
 
 = 2.5.0 (2026-12-22) =
 Fixed
@@ -275,6 +279,9 @@ Fixed
 First release.
 
 == Upgrade Notice ==
+
+= 2.5.1 =
+Fixes slider dots showing in the theme's button color on some themes.
 
 = 2.5.0 =
 Accessibility fix. The slider dots now work with a keyboard and a screen reader. They look the same.

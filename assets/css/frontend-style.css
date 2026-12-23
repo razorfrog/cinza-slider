@@ -97,9 +97,10 @@
     position: relative;
 }
 
-/* !important, because themes style every button on the page, some with long :not() lists that
-   no normal rule beats, and this one has to stay see-through and the size of its dot. */
-.cinza-slider .flickity-page-dots .dot .cinza-slider-dot {
+/* This button has to stay see-through and the size of its dot, but themes style every button on
+   the page, some with !important and long :not() lists. So: !important here too, and :not(#cinza),
+   which matches every dot and gives the rule an ID's weight, more than any list of classes. */
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot:not(#cinza) {
     position: absolute !important;
     top: 0 !important;
     right: auto !important;
@@ -127,8 +128,8 @@
     -webkit-appearance: none;
 }
 
-.cinza-slider .flickity-page-dots .dot .cinza-slider-dot::before,
-.cinza-slider .flickity-page-dots .dot .cinza-slider-dot::after {
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot:not(#cinza)::before,
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot:not(#cinza)::after {
     content: none !important;
 }
 
@@ -157,7 +158,7 @@ a.slider-cell-link {
    .cinza-keyboard to <html> on keydown and removes it on any mouse or touch press, because
    some browsers (Arc, Safari) match :focus-visible after clicks or on page load. */
 .cinza-keyboard .cinza-slider .flickity-button:focus-visible,
-.cinza-keyboard .cinza-slider .flickity-page-dots .dot .cinza-slider-dot:focus-visible {
+.cinza-keyboard .cinza-slider .flickity-page-dots .dot .cinza-slider-dot:not(#cinza):focus-visible {
     outline: 2px solid #fff !important;
     outline-offset: 2px;
     box-shadow: 0 0 0 4px #1a1a1a !important;
@@ -194,7 +195,7 @@ a.slider-cell-link {
     }
 
     .cinza-keyboard .cinza-slider .flickity-button:focus-visible,
-    .cinza-keyboard .cinza-slider .flickity-page-dots .dot .cinza-slider-dot:focus-visible,
+    .cinza-keyboard .cinza-slider .flickity-page-dots .dot .cinza-slider-dot:not(#cinza):focus-visible,
     .cinza-keyboard .cinza-slider a.slider-cell-link:focus-visible {
         outline-color: Highlight !important;
     }
