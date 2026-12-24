@@ -121,6 +121,8 @@
     background: transparent !important;
     box-shadow: none !important;
     opacity: 1 !important;
+    overflow: visible !important; /* or the tap area below is cut off at the dot's edge */
+    clip-path: none !important;
     transform: none !important;
     transition: none !important;
     cursor: pointer;
