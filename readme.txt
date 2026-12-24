@@ -4,7 +4,7 @@ Tags: slider, slideshow, carousel, metafizzy, flickity
 Requires at least: 5.2
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.5.1
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,16 @@ Upload the Cinza Slider plugin to your WordPress site, activate it, and start cr
 == Changelog ==
 
 Newest first. Dates are YYYY-MM-DD.
+
+= 2.6.0 (unreleased) =
+Improved
+* The dots are easier to tap: each one responds in an area up to 24 by 24 pixels around it. They look the same, and neighboring dots never overlap.
+* For visitors whose system is set to reduce motion, slides now change at once instead of sliding or fading. Autoplay already stayed still for them.
+
+Fixed
+* Slide images are no longer downloaded twice on slow connections. An image still loading when the slider started was also fetched at full size, next to the smaller copy the browser had picked.
+* Tab reaches the links in the slide that shows, also after autoplay has changed slides. Before, it could skip them until a click or a key press.
+* On sliders with the watchCSS option, links can be reached with Tab while the slider is switched off.
 
 = 2.5.1 (2026-12-22) =
 Fixed
@@ -279,6 +289,9 @@ Fixed
 First release.
 
 == Upgrade Notice ==
+
+= 2.6.0 =
+Slide images no longer download twice on slow connections, dots are easier to tap, and Tab always reaches the visible slide's links.
 
 = 2.5.1 =
 Fixes slider dots showing in the theme's button color on some themes.

@@ -128,9 +128,31 @@
     -webkit-appearance: none;
 }
 
-.cinza-slider .flickity-page-dots .dot .cinza-slider-dot:not(#cinza)::before,
 .cinza-slider .flickity-page-dots .dot .cinza-slider-dot:not(#cinza)::after {
     content: none !important;
+}
+
+/* The area that can be tapped: see-through, centered on the dot, and at least as big as the dot
+   (since 2.6.0). frontend-script.js makes it smaller when the dots sit closer than 24 pixels. */
+.cinza-slider .flickity-page-dots .dot .cinza-slider-dot:not(#cinza)::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: max(100%, var(--cinza-dot-tap, 24px)) !important;
+    height: max(100%, var(--cinza-dot-tap, 24px)) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    opacity: 0 !important;
+    transform: translate(-50%, -50%) !important;
+    transition: none !important;
 }
 
 a.slider-cell-link {
@@ -270,5 +292,22 @@ a.slider-cell-link {
 
     .cinza-keyboard .cinza-slider .cinza-slider-play-pause:focus-visible {
         outline-color: Highlight;
+    }
+}
+
+/* Less motion for visitors who ask for it (WCAG 2.3.3, since 2.6.0). The slides themselves are
+   handled in frontend-script.js. */
+@media (prefers-reduced-motion: reduce) {
+    .cinza-slider,
+    .cinza-slider .flickity-viewport,
+    .cinza-slider .flickity-prev-next-button,
+    .cinza-slider .flickity-page-dots,
+    .cinza-slider .flickity-page-dots .dot,
+    .cinza-slider a.slider-cell-link {
+        transition: none;
+    }
+
+    .cinza-slider.animate__animated {
+        animation: none;
     }
 }
