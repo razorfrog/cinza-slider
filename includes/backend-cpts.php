@@ -906,6 +906,10 @@ function cslider_razorfrog_plugins() {
 			'name' => 'Link in Bio Report',
 			'desc' => __( 'Counts taps on your Instagram links page and emails a weekly report.', 'cinza-slider' ),
 		),
+		'accessible-restaurant-menus' => array(
+			'name' => 'Accessible Restaurant Menus',
+			'desc' => __( 'Restaurant menus your staff can keep up to date, printed as accessible HTML.', 'cinza-slider' ),
+		),
 	);
 }
 
